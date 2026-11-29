@@ -244,7 +244,7 @@ export async function onRequest(context) {
   //      (Authorization: Bearer <REPORT_TOKEN> · 다른 칸 · 다른 페이지는 이 열쇠로 못 열어요 · REPORT_TOKEN이 없으면 꺼짐)
   if (env.REPORT_TOKEN && env.SESSION_SECRET && request.method === 'POST' && /^\/api\/sync\/report-[a-z0-9-]{1,30}$/.test(path)) {
     const m = /^Bearer (.+)$/.exec(request.headers.get('Authorization') || '');
-    if (m && same(await hmac(env.SESSION_SECRET, 'rt:' + m[1]), await hmac(env.SESSION_SECRET, 'rt:' + env.REPORT_TOKEN))) return context.next();
+    if (m && String(env.REPORT_TOKEN).trim() && same(await hmac(env.SESSION_SECRET, 'rt:' + m[1].trim()), await hmac(env.SESSION_SECRET, 'rt:' + String(env.REPORT_TOKEN).trim()))) return context.next();
   }
 
   // 7) 나머지는 모두 로그인 확인
