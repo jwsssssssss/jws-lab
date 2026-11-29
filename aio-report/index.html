@@ -35,6 +35,13 @@ h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;alig
 .log{margin:0;padding:0;list-style:none;font-size:13.5px}.log li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.log time{color:var(--sub);font-variant-numeric:tabular-nums}
 .note{color:var(--sub);font-size:12.5px;margin:0}
 
+.hd{display:grid;gap:3px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+.hd:focus-visible{outline:3px solid var(--doing);outline-offset:3px;border-radius:6px}
+.hd .r1 b::before{content:"▸";display:inline-block;width:1.1em;color:var(--sub);font-weight:400}.hd[aria-expanded=true] .r1 b::before{content:"▾"}
+.det{margin:8px 0 2px;padding:12px 14px;background:var(--paper);border-radius:12px;font-size:13.5px;display:grid;gap:10px}
+.det p{margin:0;line-height:1.65}.det h3{margin:0;font-size:12.5px;color:var(--sub);font-weight:700}
+.det pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:340px;overflow:auto}
+.det .fl{margin:0;padding:0;list-style:none;font:12px/1.7 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.list .det .fl li{padding:0;display:block;border:0}.det .fl span{color:var(--sub);margin-left:8px;white-space:nowrap}
 .empty{padding:14px;color:var(--sub);font-size:13.5px}.sv{font-size:12px;color:var(--sub);margin-left:auto;align-self:center}
 .chk .res{font-size:12px;color:var(--sub);align-self:center}
 </style>
@@ -61,8 +68,16 @@ try{D=JSON.parse(localStorage.getItem('aio-report-data')||'null')}catch(_){}
 try{CK=JSON.parse(localStorage.getItem('aio-report-checks')||'{}')||{}}catch(_){}
 const teams=()=>(D&&(view==='A'?D.teamsA:D.teamsB))||[],tk=t=>view==='A'?t.a:t.b,tn=k=>(teams().find(x=>x[0]===k)||[])[1]||'';
 const CKN={ok:'확인함',redo:'다시 봐 줘'};
-function row(t,chk){const c=CK[t.id]||{};
- return `<li><div class="r1"><b>${esc(t.t)}</b><span class="st ${t.s}">${SN[t.s]||''}</span></div><span class="meta">${esc(tn(tk(t)))}${t.d?' · '+esc(t.d):''}</span>`+
+const OPEN=new Set();
+function det(t){const d=t.det||{};let h='';
+ if(d.when)h+=`<h3>${esc(d.when)} · ${esc(d.sum||'')}</h3>`;
+ if(d.x)h+=d.x.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
+ (d.refs||[]).forEach(r=>{h+=`<h3>관련 문서 · ${esc(r.name)}</h3><pre tabindex="0">${esc(r.text)}</pre>`});
+ if(d.files&&d.files.length)h+=`<h3>바꾼 파일</h3><ul class="fl">${d.files.map(f=>`<li>${esc(f[0])}<span>${esc(f[1])}</span></li>`).join('')}${d.more?`<li>… 그 밖에 ${d.more}개</li>`:''}</ul>`;
+ return h||'<p>자세한 내용이 아직 없어요.</p>'}
+function row(t,chk){const c=CK[t.id]||{},key=(chk?'w:':'t:')+t.id,op=OPEN.has(key);
+ return `<li><button type="button" class="hd" data-open="${esc(key)}" aria-expanded="${op}"><span class="r1"><b>${esc(t.t)}</b><span class="st ${t.s}">${SN[t.s]||''}</span></span><span class="meta">${esc(tn(tk(t)))}${t.d?' · '+esc(t.d):''}${op?'':' · 눌러서 내용 보기'}</span></button>`+
+ (op?`<div class="det">${det(t)}</div>`:'')+
  (chk?`<div class="chk" data-id="${esc(t.id)}"><button type="button" data-ck="ok" class="${c.s==='ok'?'on':''}" aria-pressed="${c.s==='ok'}">확인함</button><button type="button" data-ck="redo" class="${c.s==='redo'?'on':''}" aria-pressed="${c.s==='redo'}">다시 봐 줘</button><input value="${esc(c.memo||'')}" maxlength="200" placeholder="한 줄 메모" aria-label="메모"></div>`:
   (c.s?`<span class="meta">내 확인: ${CKN[c.s]}${c.memo?' · '+esc(c.memo):''}</span>`:''))+'</li>'}
 function draw(){$('vA').setAttribute('aria-pressed',view==='A');$('vB').setAttribute('aria-pressed',view==='B');if(!D)return;const T=D.tasks||[];
@@ -80,6 +95,7 @@ function draw(){$('vA').setAttribute('aria-pressed',view==='A');$('vB').setAttri
  if(D.updated){const u=new Date(D.updated);$('upd').textContent=`보고서 갱신: ${u.getMonth()+1}월 ${u.getDate()}일 ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')} · 올인원음악연습 작업을 할 때마다 저절로 바뀌어요.`}}
 function ckSave(){try{localStorage.setItem('aio-report-checks',JSON.stringify(CK))}catch(_){}if(ckRef)ckRef.set(CK)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.open){const k=b.dataset.open;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);if(document.activeElement)document.activeElement.blur();draw();const n=document.querySelector(`[data-open="${CSS.escape(k)}"]`);if(n)n.focus({preventScroll:true});return}
  if(b.id==='vA'||b.id==='vB'){view=b.id==='vA'?'A':'B';ft='all';try{localStorage.setItem('aio-report-view',view)}catch(_){}draw()}
  else if(b.dataset.fs){fs=b.dataset.fs;draw()}else if(b.dataset.ft){ft=b.dataset.ft;draw()}
  else if(b.dataset.ck){const box=b.closest('.chk'),id=box.dataset.id,cur=CK[id]||{};const s=cur.s===b.dataset.ck?'':b.dataset.ck;
