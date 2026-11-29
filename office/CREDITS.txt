@@ -1,0 +1,37 @@
+JWS-LAB 작업실 화면에 쓴 그림 · 방식의 출처 (2026-11-30)
+
+1) Pixel Agents — 사무실 그림(가구 · 바닥 · 벽), 캐릭터 옷장 그림, 그리는 방식(16px 타일 · 16×32 캐릭터 · 걷기/타자/앉기 프레임 · 격자 길찾기)
+   만든 이: Pablo De Lucca (pixel-agents-hq)
+   주소: https://github.com/pixel-agents-hq/pixel-agents  (v1.6.0, 2026-11-09 판 · 커밋 4dd14d6)
+   라이선스: MIT (아래 전문)
+   쓴 곳: pixel.png 한 장으로 묶음 (tools/office_atlas.py). 가구 · 벽 · 바닥은 그대로, 바닥 · 벽은 방 색을 입힘.
+          캐릭터 18명은 그쪽 옷장 부품(몸 · 눈 · 머리 · 옷)을 그쪽과 같은 순서로 겹쳐 조합함 (대표님 = suit_and_tie + 넥타이 색).
+
+2) Metro City - Free Top Down Character Pack — Pixel Agents 캐릭터 그림의 바탕
+   만든 이: JIK-A-4
+   주소: https://jik-a-4.itch.io/metrocity-free-topdown-character-pack
+   라이선스: Creative Commons Zero v1.0 Universal (CC0) — "You can use it as you wish. Credits are not necessary but would be appreciated." (2026-11-30 확인)
+   이 묶음을 직접 내려받지는 않았어요. Pixel Agents 저장소에 들어 있는 그림만 썼어요.
+
+──────────────────────────────────────────────
+MIT License
+
+Copyright (c) 2026 Pablo De Lucca
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
