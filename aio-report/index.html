@@ -44,11 +44,44 @@ h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;alig
 .det .fl{margin:0;padding:0;list-style:none;font:12px/1.7 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.list .det .fl li{padding:0;display:block;border:0}.det .fl span{color:var(--sub);margin-left:8px;white-space:nowrap}
 .empty{padding:14px;color:var(--sub);font-size:13.5px}.sv{font-size:12px;color:var(--sub);margin-left:auto;align-self:center}
 .chk .res{font-size:12px;color:var(--sub);align-self:center}
+
+/* 일마다 보고서 화면 (종이처럼) + 요청 고르기 */
+.list li.rowb{padding:0}.rowb .hd{padding:11px 14px}.req{display:inline-block;font-size:12px;font-weight:800;color:var(--doing);background:var(--doingbg);border-radius:999px;padding:0 9px;margin-top:2px;justify-self:start}
+.log li button{all:unset;cursor:pointer}.log li button:focus-visible{outline:3px solid var(--doing)}
+#rep{display:grid;gap:14px;padding-bottom:150px}#rep[hidden],#home[hidden]{display:none}
+.rback{border:0;background:none;color:var(--sub);font:inherit;font-size:14px;font-weight:700;padding:6px 0;cursor:pointer;justify-self:start}
+.paper{background:light-dark(#fff,#1b1c21);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.07);padding:clamp(18px,5vw,34px);display:grid;gap:14px}
+.paper .eyebrow{margin:0;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--matcha)}
+.paper h2{font-size:clamp(19px,4.6vw,24px);line-height:1.35;margin:0;display:block}.paper .m{color:var(--sub);font-size:13px;margin:0}
+.paper h3{font-size:13px;margin:6px 0 0;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}.paper p{margin:0;line-height:1.7}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.gal figure,.wide figure{margin:0}.gal img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+figcaption{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.4}
+.wide{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}.wide img{height:150px;width:auto;max-width:none;display:block;cursor:zoom-in}
+.doc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.65;display:grid;gap:6px;max-height:420px;overflow:auto;background:var(--paper)}
+.doc h4{margin:6px 0 0;font-size:13.5px}.doc p{margin:0}.doc ul{margin:0;padding-left:18px}.doc .tw{overflow-x:auto}
+.doc table{border-collapse:collapse;font-size:12.5px;min-width:100%}.doc td,.doc th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top;background:var(--bg)}.doc code{font:12px ui-monospace,Menlo,monospace;background:var(--bg);padding:0 4px;border-radius:4px}
+.fl{margin:0;padding:0;list-style:none;font:12px/1.8 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.fl span{color:var(--sub);margin-left:8px;white-space:nowrap}
+.ask{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:grid;gap:8px}.ask h3{margin:0 0 2px;font-size:16px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:11px 12px;font:inherit;cursor:pointer;min-height:52px}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:2px}.opt b{display:block;font-size:15px}.opt small{display:block;color:var(--sub);font-size:13px;margin-top:1px}
+.opt .star{font-size:11.5px;font-weight:800;color:var(--wait);background:var(--waitbg);border-radius:999px;padding:0 7px;margin-left:6px}
+.opt.on{border-color:var(--ink);background:var(--paper)}.opt.on .k{border-color:var(--ink);background:radial-gradient(circle,var(--ink) 45%,transparent 50%)}
+.opt:focus-visible,.rback:focus-visible,.btn:focus-visible{outline:3px solid var(--doing);outline-offset:2px}
+.ta{width:100%;min-height:74px;border:2px solid var(--ink);border-radius:12px;padding:10px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.memo{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.sum{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.55 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:var(--paper);color:var(--ink)}
+.act{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
+.act[hidden]{display:none}.act div{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}.act span{margin-right:auto;font-size:12.5px;color:var(--sub)}
+.btn{border:0;border-radius:12px;min-height:46px;padding:0 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--ink);color:var(--bg)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:9;display:grid;place-items:center;padding:16px;overflow:auto;cursor:zoom-out}#zoom[hidden]{display:none}#zoom img{max-width:100%;height:auto;border-radius:8px}
 </style>
 <script src="/sync.js?v=2"></script>
 </head><body><main>
-<!-- 올인원음악연습 진행 보고 (2026-11-29). 내용은 저장소 칸 report-aio (이 Mac의 tools/report_aio.py 가 작업할 때마다 올림),
-     확인 단추 · 메모는 report-aio-checks (이 페이지가 저장 · 보고 도구가 읽음). 팀은 ① 앱 구조 ② 역할 두 가지로 바꿔 봄. -->
+<!-- 올인원음악연습 진행 보고 (2026-11-29~30). 내용 = 저장소 칸 report-aio (이 Mac의 tools/report_aio.py 가 커밋마다 올림),
+     일마다 보고서(그림 · 문서 · 물음) = report-aio-i-<id>, 고른 요청 · 메모 = report-aio-checks (이 페이지가 저장 · 보고 도구가 읽음). -->
+<div id="home">
+<div style="display:grid;gap:18px">
 <a class="back" href="/">← jws-lab</a>
 <div class="top"><img src="icons/icon-192.png" alt=""><div><h1>올인원음악연습</h1><p id="sub">진행 보고를 불러오는 중이에요…</p></div></div>
 <div class="kpi"><div><strong id="k0">—</strong><span>할 일</span></div><div><strong id="k1">—</strong><span>진행 중</span></div><div class="w"><strong id="k2">—</strong><span>확인 대기</span></div><div><strong id="k3">—</strong><span>끝</span></div></div>
@@ -58,59 +91,101 @@ h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;alig
 <div class="teams" id="teams"></div></section>
 <section><h2>확인해 주실 것 <small id="wn"></small></h2><ul class="list" id="waits"></ul></section>
 <section><h2>작업 진행 목록</h2><div class="chips" id="fs"></div><div class="chips" id="ft"></div><ul class="list" id="tasks"></ul></section>
-<section><h2>작업 기록 <small>커밋 기록에서</small></h2><ul class="log" id="log"></ul></section>
+<section><h2>작업 기록 <small>누르면 그 작업 보고서</small></h2><ul class="log" id="log"></ul></section>
 <p class="note" id="upd"></p>
-</main><script>
+</div></div>
+<div id="rep" hidden></div>
+</main>
+<div class="act" id="bar" hidden><div><span id="st"></span><button type="button" class="btn" id="copy">요청 복사</button></div></div>
+<div id="zoom" hidden><img alt=""></div>
+<script>
 const SN={todo:'할 일',doing:'진행 중',wait:'확인 대기',done:'끝'},SO=['todo','doing','wait','done'],SC={todo:'var(--todo)',doing:'var(--doing)',wait:'var(--wait)',done:'var(--done)'};
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D=null,CK={},ckRef=null,view='A',fs='all',ft='all';try{if(localStorage.getItem('aio-report-view')==='B')view='B'}catch(_){}
-try{D=JSON.parse(localStorage.getItem('aio-report-data')||'null')}catch(_){}
-try{CK=JSON.parse(localStorage.getItem('aio-report-checks')||'{}')||{}}catch(_){}
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+let D=LS.get('aio-report-data'),CK=LS.get('aio-report-checks')||{},ckRef=null,view='A',fs='all',ft='all',cur=null,IT={};
+try{if(localStorage.getItem('aio-report-view')==='B')view='B'}catch(_){}
 const teams=()=>(D&&(view==='A'?D.teamsA:D.teamsB))||[],tk=t=>view==='A'?t.a:t.b,tn=k=>(teams().find(x=>x[0]===k)||[])[1]||'';
-const CKN={ok:'확인함',redo:'다시 봐 줘'};
-const OPEN=new Set();
-function det(t){const d=t.det||{};let h='';
- if(d.when)h+=`<h3>${esc(d.when)} · ${esc(d.sum||'')}</h3>`;
- if(d.x)h+=d.x.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
- (d.refs||[]).forEach(r=>{h+=`<h3>관련 문서 · ${esc(r.name)}</h3><pre tabindex="0">${esc(r.text)}</pre>`});
- if(d.files&&d.files.length)h+=`<h3>바꾼 파일</h3><ul class="fl">${d.files.map(f=>`<li>${esc(f[0])}<span>${esc(f[1])}</span></li>`).join('')}${d.more?`<li>… 그 밖에 ${d.more}개</li>`:''}</ul>`;
- return h||'<p>자세한 내용이 아직 없어요.</p>'}
-function row(t,chk){const c=CK[t.id]||{},key=(chk?'w:':'t:')+t.id,op=OPEN.has(key);
- return `<li><button type="button" class="hd" data-open="${esc(key)}" aria-expanded="${op}"><span class="r1"><b>${esc(t.t)}</b><span class="st ${t.s}">${SN[t.s]||''}</span></span><span class="meta">${esc(tn(tk(t)))}${t.d?' · '+esc(t.d):''}${op?'':' · 눌러서 내용 보기'}</span></button>`+
- (op?`<div class="det">${det(t)}</div>`:'')+
- (chk?`<div class="chk" data-id="${esc(t.id)}"><button type="button" data-ck="ok" class="${c.s==='ok'?'on':''}" aria-pressed="${c.s==='ok'}">확인함</button><button type="button" data-ck="redo" class="${c.s==='redo'?'on':''}" aria-pressed="${c.s==='redo'}">다시 봐 줘</button><input value="${esc(c.memo||'')}" maxlength="200" placeholder="한 줄 메모" aria-label="메모"></div>`:
-  (c.s?`<span class="meta">내 확인: ${CKN[c.s]}${c.memo?' · '+esc(c.memo):''}</span>`:''))+'</li>'}
+const task=id=>((D&&D.tasks)||[]).find(t=>t.id===id);
+// 고른 요청을 한 줄로 (목록 표시 · 복사 글)
+function reqLabel(id){const c=CK[id];if(!c||!c.picks)return'';const it=IT[id],m=c.picks.main;if(!m)return'';
+ if(m==='X')return'기타: '+((c.notes||{}).main||'');const o=it&&it.asks&&it.asks[0].opts.find(x=>x[0]===m);return o?o[1]:(c.label||'')}
+function row(t){const lab=reqLabel(t.id)||(CK[t.id]&&CK[t.id].label)||'';
+ return `<li class="rowb"><button type="button" class="hd" data-go="${esc(t.id)}"><span class="r1"><b>${esc(t.t)}</b><span class="st ${t.s}">${SN[t.s]||''}</span></span><span class="meta">${esc(tn(tk(t)))}${t.d?' · '+esc(t.d):''} · 눌러서 보고서 보기</span>${lab?`<span class="req">내 요청: ${esc(lab)}</span>`:''}</button></li>`}
 function draw(){$('vA').setAttribute('aria-pressed',view==='A');$('vB').setAttribute('aria-pressed',view==='B');if(!D)return;const T=D.tasks||[];
  $('sub').textContent=`진행 보고 · 버전 ${D.ver||'?'} · 마지막 작업 ${D.last||'?'}`;$('rng').textContent=D.range||'';
  SO.forEach((s,i)=>$('k'+i).textContent=T.filter(t=>t.s===s).length);
  $('recent').innerHTML=(D.recent||[]).map(x=>`<li>${esc(x)}</li>`).join('');
  $('teams').innerHTML=teams().map(([k,n,r])=>{const m=T.filter(t=>tk(t)===k),c=s=>m.filter(t=>t.s===s).length;
   return `<div class="team"><b>${esc(n)}</b><span class="role">${esc(r)}</span><div class="bar">${SO.map(s=>`<i style="flex:${c(s)};background:${SC[s]}"></i>`).join('')}</div><div class="n">${SO.filter(c).map(s=>`<span>${SN[s]} ${c(s)}</span>`).join('')||'<span>아직 없음</span>'}</div></div>`}).join('');
- const w=T.filter(t=>t.s==='wait');$('wn').textContent=w.length?w.length+'건 · 누르면 저장돼요':'';
- if(!document.activeElement||!document.activeElement.closest('#waits'))$('waits').innerHTML=w.map(t=>row(t,1)).join('')||'<li class="empty">지금 확인을 기다리는 일이 없어요.</li>';
+ const w=T.filter(t=>t.s==='wait');$('wn').textContent=w.length?w.length+'건 · 누르면 보고서와 요청 고르기':'';
+ $('waits').innerHTML=w.map(row).join('')||'<li class="empty">지금 확인을 기다리는 일이 없어요.</li>';
  $('fs').innerHTML=[['all','전체'],...SO.map(s=>[s,SN[s]])].map(([k,n])=>`<button type="button" class="chip" data-fs="${k}" aria-pressed="${fs===k}">${n}</button>`).join('');
  $('ft').innerHTML=[['all','모든 팀'],...teams()].map(([k,n])=>`<button type="button" class="chip" data-ft="${k}" aria-pressed="${ft===k}">${esc(n)}</button>`).join('');
- $('tasks').innerHTML=T.filter(t=>(fs==='all'||t.s===fs)&&(ft==='all'||tk(t)===ft)).map(t=>row(t)).join('')||'<li class="empty">해당하는 일이 없어요.</li>';
- $('log').innerHTML=(D.log||[]).map(l=>`<li><time>${esc(l[0])}</time><span>${esc(l[1])}</span></li>`).join('');
- if(D.updated){const u=new Date(D.updated);$('upd').textContent=`보고서 갱신: ${u.getMonth()+1}월 ${u.getDate()}일 ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')} · 올인원음악연습 작업을 할 때마다 저절로 바뀌어요.`}}
-function ckSave(){try{localStorage.setItem('aio-report-checks',JSON.stringify(CK))}catch(_){}if(ckRef)ckRef.set(CK)}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.open){const k=b.dataset.open;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);if(document.activeElement)document.activeElement.blur();draw();const n=document.querySelector(`[data-open="${CSS.escape(k)}"]`);if(n)n.focus({preventScroll:true});return}
+ $('tasks').innerHTML=T.filter(t=>(fs==='all'||t.s===fs)&&(ft==='all'||tk(t)===ft)).map(row).join('')||'<li class="empty">해당하는 일이 없어요.</li>';
+ $('log').innerHTML=(D.log||[]).map(l=>`<li><time>${esc(l[0])}</time><span>${l[2]&&task(l[2])?`<button type="button" data-go="${esc(l[2])}">${esc(l[1])}</button>`:esc(l[1])}</span></li>`).join('');
+ if(D.updated){const u=new Date(D.updated);$('upd').textContent=`보고서 갱신: ${u.getMonth()+1}월 ${u.getDate()}일 ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')} · 올인원음악연습에서 커밋할 때마다 저절로 바뀌어요.`}}
+// 문서(마크다운 · 글)를 읽기 좋게: 제목 · 굵게 · 표 · 목록
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+function md(text){const L=String(text||'').split('\n');let h='',i=0;
+ while(i<L.length){const l=L[i];
+  if(/^\s*\|/.test(l)){const rows=[];while(i<L.length&&/^\s*\|/.test(L[i])){if(!/^\s*\|[\s:|-]+\|?\s*$/.test(L[i]))rows.push(L[i].trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));i++}
+   h+='<div class="tw"><table>'+rows.map((r,j)=>'<tr>'+r.map(c=>j?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')+'</tr>').join('')+'</table></div>';continue}
+  if(/^\s*([-·*]|\d+[.)]?)\s+/.test(l)){h+='<ul>';while(i<L.length&&/^\s*([-·*]|\d+[.)]?)\s+/.test(L[i])){h+=`<li>${inl(L[i].replace(/^\s*([-·*])\s+/,''))}</li>`;i++}h+='</ul>';continue}
+  if(/^#+\s/.test(l))h+=`<h4>${inl(l.replace(/^#+\s*/,''))}</h4>`;else if(l.trim())h+=`<p>${inl(l.replace(/^>\s?/,''))}</p>`;i++}
+ return h}
+function askHtml(id,a){const c=CK[id]||{},pk=(c.picks||{})[a.id],nt=(c.notes||{})[a.id]||'';
+ return `<div role="radiogroup" aria-label="${esc(a.q)}" style="display:grid;gap:8px"><p style="margin:6px 0 0;font-weight:800">${esc(a.q)}</p>`+
+ a.opts.map(o=>`<button type="button" class="opt${pk===o[0]?' on':''}" role="radio" aria-checked="${pk===o[0]}" data-ask="${esc(a.id)}" data-k="${esc(o[0])}"><span class="k"></span><span><b>${esc(o[1])}${o[3]?'<span class="star">★ 추천</span>':''}</b><small>${esc(o[2]||'')}</small></span></button>`).join('')+
+ `<button type="button" class="opt${pk==='X'?' on':''}" role="radio" aria-checked="${pk==='X'}" data-ask="${esc(a.id)}" data-k="X"><span class="k"></span><span><b>기타 · 직접 적기</b><small>누르면 글 칸이 열려요</small></span></button>`+
+ `<textarea class="ta" data-note="${esc(a.id)}" maxlength="500" placeholder="원하시는 것을 적어 주세요" aria-label="직접 적기" ${pk==='X'?'':'hidden'}>${esc(nt)}</textarea></div>`}
+function summary(id){const t=task(id),it=IT[id]||{},c=CK[id]||{},L=[`[올인원음악연습 · 진행 보고] ${t?t.t:id}`,`(${t?SN[t.s]:''} · ${id})`];
+ (it.asks||[]).forEach(a=>{const k=(c.picks||{})[a.id];if(!k)return;const o=a.opts.find(x=>x[0]===k);L.push(`· ${a.q} → ${k==='X'?'기타: '+((c.notes||{})[a.id]||'(아직 안 적음)'):(o?o[1]:k)}`)});
+ if(c.memo)L.push('· 메모: '+c.memo);if(L.length===2)L.push('· (아직 고른 요청이 없어요)');return L.join('\n')}
+function repDraw(){const id=cur,t=task(id),it=IT[id];if(!t){$('rep').innerHTML='<button type="button" class="rback" data-back>← 목록으로</button><p class="empty">이 일을 찾지 못했어요.</p>';return}
+ let h=`<button type="button" class="rback" data-back>← 목록으로</button><article class="paper"><p class="eyebrow">올인원음악연습 · 진행 보고</p><h2>${esc(t.t)}</h2><p class="m"><span class="st ${t.s}">${SN[t.s]}</span> ${esc(tn(tk(t)))}${t.d?' · '+esc(t.d):''}</p>`;
+ if(!it)h+='<p class="m" id="itld">보고서를 불러오는 중이에요…</p>';
+ else{if(it.when)h+=`<p class="m">${esc(it.when)} · ${esc(it.sum||'')}</p>`;
+  if(it.x)h+='<h3>내용</h3>'+md(it.x);
+  const wd=(it.imgs||[]).filter(i=>i.wide),ph=(it.imgs||[]).filter(i=>!i.wide);
+  if(wd.length||ph.length)h+='<h3>그림 (누르면 크게)</h3>';
+  wd.forEach(i=>{h+=`<div class="wide"><figure><img src="${i.src}" alt="${esc(i.cap)}" width="${i.w}" height="${i.h}" data-zoom><figcaption>${esc(i.cap)} · 옆으로 밀어 보세요</figcaption></figure></div>`});
+  if(ph.length)h+='<div class="gal">'+ph.map(i=>`<figure><img src="${i.src}" alt="${esc(i.cap)}" width="${i.w}" height="${i.h}" data-zoom><figcaption>${esc(i.cap)}</figcaption></figure>`).join('')+'</div>';
+  (it.refs||[]).forEach(r=>{h+=`<h3>관련 문서 · ${esc(r.name)}</h3><div class="doc" tabindex="0">${md(r.text)}</div>`});
+  if(it.files&&it.files.length)h+=`<h3>바꾼 파일</h3><ul class="fl">${it.files.map(f=>`<li>${esc(f[0])}<span>${esc(f[1])}</span></li>`).join('')}${it.more?`<li>… 그 밖에 ${it.more}개</li>`:''}</ul>`}
+ h+='</article>';
+ if(it){const c=CK[id]||{};h+=`<section class="ask" aria-labelledby="askh"><h3 id="askh">요청사항 고르기</h3>${(it.asks||[]).map(a=>askHtml(id,a)).join('')}
+  <label style="font-size:13px;font-weight:700;color:var(--sub);margin-top:6px" for="memo">메모 (없어도 돼요)</label><input class="memo" id="memo" maxlength="200" value="${esc(c.memo||'')}" placeholder="덧붙일 말">
+  <label style="font-size:13px;font-weight:700;color:var(--sub);margin-top:6px" for="sum">복사될 글</label><textarea class="sum" id="sum" readonly>${esc(summary(id))}</textarea></section>`}
+ $('rep').innerHTML=h}
+function show(){const id=location.hash.startsWith('#i-')?decodeURIComponent(location.hash.slice(3)):null;cur=id;$('home').hidden=!!id;$('rep').hidden=!id;$('bar').hidden=!id;
+ if(!id){draw();return}repDraw();scrollTo(0,0);if(!IT[id])loadItem(id)}
+async function post(name,body){const r=await fetch('/api/sync/'+name,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(r.status===401){location.href='/login?next='+encodeURIComponent(location.pathname);throw 0}if(!r.ok)throw 0;return r.json()}
+async function loadItem(id){try{const j=await post('report-aio-i-'+id,{op:'get'});IT[id]=j.exists?j.data:{x:'',asks:[]};LS.set('aio-report-i:'+id,IT[id])}
+ catch(_){IT[id]=LS.get('aio-report-i:'+id);if(!IT[id]){const e=$('itld');if(e)e.textContent='보고서를 불러오지 못했어요. 인터넷을 확인해 주세요.';return}}
+ if(cur===id)repDraw()}
+function status(t){$('st').textContent=t}
+function ckSave(id){const c=CK[id];if(c){c.t=Date.now();c.label=reqLabel(id)}LS.set('aio-report-checks',CK);if(ckRef){ckRef.set(CK);status('저장했어요 · 다른 기기에도 보여요')}else status('이 기기에 저장했어요');const s=$('sum');if(s)s.value=summary(id)}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){$('zoom').querySelector('img').src=z.src;$('zoom').hidden=false;return}
+ if(e.target.closest('#zoom')){$('zoom').hidden=true;return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){location.hash='i-'+encodeURIComponent(b.dataset.go);return}
+ if('back' in b.dataset){location.hash='';return}
  if(b.id==='vA'||b.id==='vB'){view=b.id==='vA'?'A':'B';ft='all';try{localStorage.setItem('aio-report-view',view)}catch(_){}draw()}
  else if(b.dataset.fs){fs=b.dataset.fs;draw()}else if(b.dataset.ft){ft=b.dataset.ft;draw()}
- else if(b.dataset.ck){const box=b.closest('.chk'),id=box.dataset.id,cur=CK[id]||{};const s=cur.s===b.dataset.ck?'':b.dataset.ck;
-  CK[id]={s,memo:box.querySelector('input').value.trim(),t:Date.now()};ckSave();if(document.activeElement)document.activeElement.blur();draw()}});
-let mt=0;document.addEventListener('input',e=>{const i=e.target.closest('.chk input');if(!i)return;const id=i.closest('.chk').dataset.id;
- clearTimeout(mt);mt=setTimeout(()=>{CK[id]=Object.assign({s:''},CK[id],{memo:i.value.trim(),t:Date.now()});ckSave()},700)});
-draw();
-// 확인 · 메모: 기기끼리 맞춤 (칸마다 더 나중에 누른 쪽)
+ else if(b.dataset.ask&&cur){const c=CK[cur]=CK[cur]||{};c.picks=c.picks||{};c.notes=c.notes||{};const a=b.dataset.ask,k=b.dataset.k;if(c.picks[a]===k)delete c.picks[a];else c.picks[a]=k;
+  ckSave(cur);const y=scrollY;repDraw();scrollTo(0,y);if(k==='X'&&c.picks[a]==='X'){const ta=document.querySelector(`[data-note="${CSS.escape(a)}"]`);if(ta)ta.focus({preventScroll:true})}}
+ else if(b.id==='copy'&&cur){const t=summary(cur),ta=$('sum');const ok=()=>status('복사했어요 · 대화에 붙여 넣어 주세요'),fb=()=>{if(ta){ta.focus();ta.select()}status('글이 선택됐어요 · 복사해 주세요')};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(_){fb()}}});
+let nt=0;document.addEventListener('input',e=>{if(!cur)return;const c=CK[cur]=CK[cur]||{};const n=e.target.closest('[data-note]');
+ if(n){c.notes=c.notes||{};c.notes[n.dataset.note]=n.value.slice(0,500)}else if(e.target.id==='memo'){c.memo=e.target.value.trim()}else return;
+ const s=$('sum');if(s)s.value=summary(cur);clearTimeout(nt);nt=setTimeout(()=>ckSave(cur),700)});
+addEventListener('hashchange',show);document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').hidden=true});
+// 요청 · 메모: 기기끼리 맞춤 (일마다 더 나중에 고른 쪽)
 const ckJoin=(a,b)=>{const r=Object.assign({},a||{});for(const k in b||{})if(!r[k]||(b[k].t||0)>=(r[k].t||0))r[k]=b[k];return r};
 if(window.JWSSYNC){const ref=JWSSYNC.doc('report-aio-checks',{local:()=>CK,join:ckJoin,merge3:(o,a,t)=>ckJoin(t,a)});
- ref.onSnapshot(s=>{ckRef=ref;if(s.exists){CK=ckJoin(s.data(),{});try{localStorage.setItem('aio-report-checks',JSON.stringify(CK))}catch(_){}draw()}})}
-// 보고 내용 받기 (못 받으면 이 기기에 마지막으로 받은 것)
-async function load(){try{const r=await fetch('/api/sync/report-aio',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{"op":"get"}'});
-  if(r.status===401){location.href='/login?next='+encodeURIComponent(location.pathname);return}if(!r.ok)throw 0;const j=await r.json();
-  if(j.exists){D=j.data;try{localStorage.setItem('aio-report-data',JSON.stringify(D))}catch(_){}draw()}else if(!D)$('sub').textContent='아직 올라온 보고가 없어요.'}
- catch(_){if(D){$('upd').textContent+=' (인터넷이 없어 마지막으로 받은 내용이에요)'}else $('sub').textContent='보고를 불러오지 못했어요. 인터넷을 확인해 주세요.'}}
-load();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+ ref.onSnapshot(s=>{ckRef=ref;if(s.exists){CK=ckJoin(s.data(),{});LS.set('aio-report-checks',CK);if(cur){if(!document.activeElement||!document.activeElement.closest('#rep'))repDraw()}else draw()}})}
+async function load(){try{const j=await post('report-aio',{op:'get'});if(j.exists){D=j.data;LS.set('aio-report-data',D);cur?repDraw():draw()}else if(!D)$('sub').textContent='아직 올라온 보고가 없어요.'}
+ catch(_){if(!D)$('sub').textContent='보고를 불러오지 못했어요. 인터넷을 확인해 주세요.'}}
+show();load();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!cur)load()});
 </script></body></html>
