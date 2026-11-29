@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>올인원음악연습 · 진행 보고</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121317);--paper:light-dark(#f6f6f4,#1b1c21);--ink:light-dark(#1b1b1f,#ececec);--sub:light-dark(#5d6168,#a3a7ae);--line:light-dark(#e6e6e2,#2c2e35);
+--hl:light-dark(#d3e2a6,#55663a);--wash:light-dark(#f4f8ec,#171b13);--matcha:light-dark(#4d6a1f,#c2d892);
+--todo:light-dark(#6b7078,#a3a7ae);--doing:light-dark(#1f5fa8,#8ebcff);--wait:light-dark(#a05a00,#f2c46b);--done:light-dark(#4d6a1f,#c2d892);--waitbg:light-dark(#fff4dc,#33291a);--doingbg:light-dark(#e9f1fc,#18263a)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:18px}
+.back{color:var(--sub);font-size:13px;text-decoration:none}.top{display:flex;gap:14px;align-items:center}.top img{width:60px;height:60px;border-radius:22%;box-shadow:0 0 0 1px var(--line)}
+h1{font-size:24px;line-height:1.2;margin:0}.top p{margin:2px 0 0;color:var(--sub);font-size:13.5px}
+h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 10px}h2 small{flex:0 1 auto}h2 small{font-weight:400;color:var(--sub);font-size:12.5px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpi div{background:var(--paper);border-radius:14px;padding:10px 6px;text-align:center}
+.kpi strong{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--sub)}
+.kpi .w{background:var(--waitbg)}.kpi .w strong{color:var(--wait)}
+.week{margin:0;padding:12px 14px 12px 30px;background:var(--wash);border-radius:14px;font-size:14px}
+.seg{display:flex;background:var(--paper);border-radius:999px;padding:3px;gap:2px;font-size:13px}.seg button{flex:1;border:0;background:none;color:var(--sub);font:inherit;font-weight:700;border-radius:999px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.team{border:1px solid var(--line);border-radius:16px;padding:12px 14px}.team b{font-size:15px}.team .role{display:block;color:var(--sub);font-size:12.5px;line-height:1.45;margin:1px 0 8px}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--paper)}.bar i{display:block}.team .n{display:flex;gap:8px;font-size:12px;color:var(--sub);margin-top:6px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chip{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;padding:3px 11px;min-height:32px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}.list li{padding:11px 14px;display:grid;gap:3px}.list li+li{border-top:1px solid var(--line)}
+.r1{display:flex;gap:8px;align-items:flex-start}.r1 b{flex:1;font-size:14.5px;line-height:1.45;font-weight:700}
+.st{flex:none;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap;margin-top:2px}
+.st.todo{color:var(--todo);background:var(--paper)}.st.doing{color:var(--doing);background:var(--doingbg)}.st.wait{color:var(--wait);background:var(--waitbg)}.st.done{color:var(--done);background:var(--wash)}
+.meta{font-size:12.5px;color:var(--sub)}.ex{font-size:10.5px;font-weight:800;color:#fff;background:#c8231b;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.chk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chk button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:13px;font-weight:700;min-height:38px;padding:0 12px;cursor:pointer}
+.chk button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chk input{flex:1 1 150px;min-height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink)}
+.log{margin:0;padding:0;list-style:none;font-size:13.5px}.log li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.log time{color:var(--sub);font-variant-numeric:tabular-nums}
+.note{color:var(--sub);font-size:12.5px;margin:0}
+
+.empty{padding:14px;color:var(--sub);font-size:13.5px}.sv{font-size:12px;color:var(--sub);margin-left:auto;align-self:center}
+.chk .res{font-size:12px;color:var(--sub);align-self:center}
+</style>
+<script src="/sync.js?v=2"></script>
+</head><body><main>
+<!-- 올인원음악연습 진행 보고 (2026-11-29). 내용은 저장소 칸 report-aio (이 Mac의 tools/report_aio.py 가 작업할 때마다 올림),
+     확인 단추 · 메모는 report-aio-checks (이 페이지가 저장 · 보고 도구가 읽음). 팀은 ① 앱 구조 ② 역할 두 가지로 바꿔 봄. -->
+<a class="back" href="/">← jws-lab</a>
+<div class="top"><img src="icons/icon-192.png" alt=""><div><h1>올인원음악연습</h1><p id="sub">진행 보고를 불러오는 중이에요…</p></div></div>
+<div class="kpi"><div><strong id="k0">—</strong><span>할 일</span></div><div><strong id="k1">—</strong><span>진행 중</span></div><div class="w"><strong id="k2">—</strong><span>확인 대기</span></div><div><strong id="k3">—</strong><span>끝</span></div></div>
+<section><h2>가장 최근에 한 일 <small id="rng"></small></h2><ul class="week" id="recent"></ul></section>
+<section><h2>작업 구조</h2>
+<div class="seg" role="group" aria-label="팀 나누는 방법"><button type="button" id="vA" aria-pressed="true">① 앱 구조대로</button><button type="button" id="vB" aria-pressed="false">② 역할대로</button></div>
+<div class="teams" id="teams"></div></section>
+<section><h2>확인해 주실 것 <small id="wn"></small></h2><ul class="list" id="waits"></ul></section>
+<section><h2>작업 진행 목록</h2><div class="chips" id="fs"></div><div class="chips" id="ft"></div><ul class="list" id="tasks"></ul></section>
+<section><h2>작업 기록 <small>커밋 기록에서</small></h2><ul class="log" id="log"></ul></section>
+<p class="note" id="upd"></p>
+</main><script>
+const SN={todo:'할 일',doing:'진행 중',wait:'확인 대기',done:'끝'},SO=['todo','doing','wait','done'],SC={todo:'var(--todo)',doing:'var(--doing)',wait:'var(--wait)',done:'var(--done)'};
+const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,CK={},ckRef=null,view='A',fs='all',ft='all';try{if(localStorage.getItem('aio-report-view')==='B')view='B'}catch(_){}
+try{D=JSON.parse(localStorage.getItem('aio-report-data')||'null')}catch(_){}
+try{CK=JSON.parse(localStorage.getItem('aio-report-checks')||'{}')||{}}catch(_){}
+const teams=()=>(D&&(view==='A'?D.teamsA:D.teamsB))||[],tk=t=>view==='A'?t.a:t.b,tn=k=>(teams().find(x=>x[0]===k)||[])[1]||'';
+const CKN={ok:'확인함',redo:'다시 봐 줘'};
+function row(t,chk){const c=CK[t.id]||{};
+ return `<li><div class="r1"><b>${esc(t.t)}</b><span class="st ${t.s}">${SN[t.s]||''}</span></div><span class="meta">${esc(tn(tk(t)))}${t.d?' · '+esc(t.d):''}</span>`+
+ (chk?`<div class="chk" data-id="${esc(t.id)}"><button type="button" data-ck="ok" class="${c.s==='ok'?'on':''}" aria-pressed="${c.s==='ok'}">확인함</button><button type="button" data-ck="redo" class="${c.s==='redo'?'on':''}" aria-pressed="${c.s==='redo'}">다시 봐 줘</button><input value="${esc(c.memo||'')}" maxlength="200" placeholder="한 줄 메모" aria-label="메모"></div>`:
+  (c.s?`<span class="meta">내 확인: ${CKN[c.s]}${c.memo?' · '+esc(c.memo):''}</span>`:''))+'</li>'}
+function draw(){$('vA').setAttribute('aria-pressed',view==='A');$('vB').setAttribute('aria-pressed',view==='B');if(!D)return;const T=D.tasks||[];
+ $('sub').textContent=`진행 보고 · 버전 ${D.ver||'?'} · 마지막 작업 ${D.last||'?'}`;$('rng').textContent=D.range||'';
+ SO.forEach((s,i)=>$('k'+i).textContent=T.filter(t=>t.s===s).length);
+ $('recent').innerHTML=(D.recent||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+ $('teams').innerHTML=teams().map(([k,n,r])=>{const m=T.filter(t=>tk(t)===k),c=s=>m.filter(t=>t.s===s).length;
+  return `<div class="team"><b>${esc(n)}</b><span class="role">${esc(r)}</span><div class="bar">${SO.map(s=>`<i style="flex:${c(s)};background:${SC[s]}"></i>`).join('')}</div><div class="n">${SO.filter(c).map(s=>`<span>${SN[s]} ${c(s)}</span>`).join('')||'<span>아직 없음</span>'}</div></div>`}).join('');
+ const w=T.filter(t=>t.s==='wait');$('wn').textContent=w.length?w.length+'건 · 누르면 저장돼요':'';
+ if(!document.activeElement||!document.activeElement.closest('#waits'))$('waits').innerHTML=w.map(t=>row(t,1)).join('')||'<li class="empty">지금 확인을 기다리는 일이 없어요.</li>';
+ $('fs').innerHTML=[['all','전체'],...SO.map(s=>[s,SN[s]])].map(([k,n])=>`<button type="button" class="chip" data-fs="${k}" aria-pressed="${fs===k}">${n}</button>`).join('');
+ $('ft').innerHTML=[['all','모든 팀'],...teams()].map(([k,n])=>`<button type="button" class="chip" data-ft="${k}" aria-pressed="${ft===k}">${esc(n)}</button>`).join('');
+ $('tasks').innerHTML=T.filter(t=>(fs==='all'||t.s===fs)&&(ft==='all'||tk(t)===ft)).map(t=>row(t)).join('')||'<li class="empty">해당하는 일이 없어요.</li>';
+ $('log').innerHTML=(D.log||[]).map(l=>`<li><time>${esc(l[0])}</time><span>${esc(l[1])}</span></li>`).join('');
+ if(D.updated){const u=new Date(D.updated);$('upd').textContent=`보고서 갱신: ${u.getMonth()+1}월 ${u.getDate()}일 ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')} · 올인원음악연습 작업을 할 때마다 저절로 바뀌어요.`}}
+function ckSave(){try{localStorage.setItem('aio-report-checks',JSON.stringify(CK))}catch(_){}if(ckRef)ckRef.set(CK)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='vA'||b.id==='vB'){view=b.id==='vA'?'A':'B';ft='all';try{localStorage.setItem('aio-report-view',view)}catch(_){}draw()}
+ else if(b.dataset.fs){fs=b.dataset.fs;draw()}else if(b.dataset.ft){ft=b.dataset.ft;draw()}
+ else if(b.dataset.ck){const box=b.closest('.chk'),id=box.dataset.id,cur=CK[id]||{};const s=cur.s===b.dataset.ck?'':b.dataset.ck;
+  CK[id]={s,memo:box.querySelector('input').value.trim(),t:Date.now()};ckSave();if(document.activeElement)document.activeElement.blur();draw()}});
+let mt=0;document.addEventListener('input',e=>{const i=e.target.closest('.chk input');if(!i)return;const id=i.closest('.chk').dataset.id;
+ clearTimeout(mt);mt=setTimeout(()=>{CK[id]=Object.assign({s:''},CK[id],{memo:i.value.trim(),t:Date.now()});ckSave()},700)});
+draw();
+// 확인 · 메모: 기기끼리 맞춤 (칸마다 더 나중에 누른 쪽)
+const ckJoin=(a,b)=>{const r=Object.assign({},a||{});for(const k in b||{})if(!r[k]||(b[k].t||0)>=(r[k].t||0))r[k]=b[k];return r};
+if(window.JWSSYNC){const ref=JWSSYNC.doc('report-aio-checks',{local:()=>CK,join:ckJoin,merge3:(o,a,t)=>ckJoin(t,a)});
+ ref.onSnapshot(s=>{ckRef=ref;if(s.exists){CK=ckJoin(s.data(),{});try{localStorage.setItem('aio-report-checks',JSON.stringify(CK))}catch(_){}draw()}})}
+// 보고 내용 받기 (못 받으면 이 기기에 마지막으로 받은 것)
+async function load(){try{const r=await fetch('/api/sync/report-aio',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{"op":"get"}'});
+  if(r.status===401){location.href='/login?next='+encodeURIComponent(location.pathname);return}if(!r.ok)throw 0;const j=await r.json();
+  if(j.exists){D=j.data;try{localStorage.setItem('aio-report-data',JSON.stringify(D))}catch(_){}draw()}else if(!D)$('sub').textContent='아직 올라온 보고가 없어요.'}
+ catch(_){if(D){$('upd').textContent+=' (인터넷이 없어 마지막으로 받은 내용이에요)'}else $('sub').textContent='보고를 불러오지 못했어요. 인터넷을 확인해 주세요.'}}
+load();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+</script></body></html>

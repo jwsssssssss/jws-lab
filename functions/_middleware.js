@@ -5,6 +5,7 @@
 //
 // 환경 변수 (Cloudflare → Workers & Pages → jws-lab → Settings → Variables and Secrets, Production):
 //   GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET · LOGIN_PASSWORD · SESSION_SECRET (Secret) · ALLOWED_EMAIL (Text)
+//   REPORT_TOKEN (Secret, 없어도 됨) = 진행 보고 올리기 전용 열쇠 ('report-' 칸에 쓰기만)
 //   값을 바꾸면 다음 배포부터 적용돼요. SESSION_SECRET이 없으면 아무도 못 들어가요(밖으로 열리지 않음).
 //
 // 로그인 없이 열리는 것: /login · /auth/* · 아이콘(png) · manifest · robots.txt — 홈 화면 설치용, 내용은 없음.
@@ -238,6 +239,13 @@ export async function onRequest(context) {
 
   // 6) 로그아웃
   if (path === '/auth/logout') return redirect('/login?out=1', [clear(COOKIE)]);
+
+  // 6-1) 보고서 올리기 전용 열쇠: 이 Mac의 보고 도구(tools/report_aio.py)가 'report-'로 시작하는 칸에만 쓸 수 있어요.
+  //      (Authorization: Bearer <REPORT_TOKEN> · 다른 칸 · 다른 페이지는 이 열쇠로 못 열어요 · REPORT_TOKEN이 없으면 꺼짐)
+  if (env.REPORT_TOKEN && env.SESSION_SECRET && request.method === 'POST' && /^\/api\/sync\/report-[a-z0-9-]{1,30}$/.test(path)) {
+    const m = /^Bearer (.+)$/.exec(request.headers.get('Authorization') || '');
+    if (m && same(await hmac(env.SESSION_SECRET, 'rt:' + m[1]), await hmac(env.SESSION_SECRET, 'rt:' + env.REPORT_TOKEN))) return context.next();
+  }
 
   // 7) 나머지는 모두 로그인 확인
   if (await readSession(env, request)) {
