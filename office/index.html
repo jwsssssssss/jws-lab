@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JWS-LAB 작업실</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121317);--paper:light-dark(#f6f6f4,#1b1c21);--ink:light-dark(#1b1b1f,#ececec);--sub:light-dark(#5d6168,#a3a7ae);--line:light-dark(#e6e6e2,#2c2e35);
+--hl:light-dark(#d3e2a6,#55663a);--wash:light-dark(#f4f8ec,#171b13);--matcha:light-dark(#4d6a1f,#c2d892);
+--work:light-dark(#1f5fa8,#8ebcff);--workbg:light-dark(#e9f1fc,#18263a);--wait:light-dark(#a05a00,#f2c46b);--waitbg:light-dark(#fff4dc,#33291a);
+--idle:light-dark(#8a8e96,#7d818a);--ask:light-dark(#b3261e,#ff9d94);--askbg:light-dark(#fdecea,#3a1d1b);
+--d-lead:light-dark(#1b1b1f,#ececec);--d-make:light-dark(#1f5fa8,#8ebcff);--d-check:light-dark(#6a45b8,#bda4ff);--d-research:light-dark(#0f7a6c,#7fd8c9);--d-release:light-dark(#b25a10,#ffb877);--d-record:light-dark(#4d6a1f,#c2d892)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:1160px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:18px}
+.back{color:var(--sub);font-size:13px;text-decoration:none}
+.top{display:flex;gap:14px;align-items:center}.top img{width:60px;height:60px;border-radius:22%;box-shadow:0 0 0 1px var(--line)}
+h1{font-size:26px;line-height:1.2;margin:0;letter-spacing:-.02em}.top p{margin:2px 0 0;color:var(--sub);font-size:13.5px}
+.hl{background:linear-gradient(176deg,transparent 56%,var(--hl) 56% 90%,transparent 90%);padding:0 .06em}
+.demo{background:var(--waitbg);color:var(--wait);border-radius:14px;padding:10px 14px;font-size:13.5px}.demo[hidden]{display:none}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi div{background:var(--paper);border-radius:14px;padding:12px 6px;text-align:center}
+.kpi strong{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--sub)}
+.kpi .a{background:var(--askbg)}.kpi .a strong{color:var(--ask)}.kpi .w strong{color:var(--work)}
+.cols{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.cols{grid-template-columns:1fr 320px;align-items:start}aside{position:sticky;top:16px}}
+h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}h2 small{font-weight:400;color:var(--sub);font-size:12.5px}
+/* 조직도 */
+.org{display:grid;gap:0}
+.leadwrap{display:flex;justify-content:center}
+.leadwrap .dept{width:min(100%,380px)}
+.stem{width:1px;height:22px;background:var(--line);margin:0 auto}
+.rail{height:1px;background:var(--line);margin:0 12%}
+@media(max-width:620px){.rail{display:none}}
+.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding-top:14px;align-items:start}
+.dept{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg)}
+.dh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 8px;margin-bottom:6px}
+.dh i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.dh b{font-size:15px}.dh span{grid-column:2/-1;color:var(--sub);font-size:12.5px;line-height:1.4}.dh em{white-space:nowrap;font-style:normal;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.m{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:10px 0 9px;cursor:pointer}
+.dept .m:first-of-type{border-top:0}
+.m:focus-visible{outline:3px solid var(--work);outline-offset:2px;border-radius:8px}
+.av{position:relative;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg));grid-row:span 2}
+.av:after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:var(--s);box-shadow:0 0 0 2.5px var(--bg)}
+.s-work .av:after{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 2.5px var(--bg),0 0 0 2.5px color-mix(in srgb,var(--s) 55%,transparent)}100%{box-shadow:0 0 0 2.5px var(--bg),0 0 0 9px transparent}}
+@media(prefers-reduced-motion:reduce){.s-work .av:after{animation:none}}
+.s-work{--s:var(--work)}.s-wait{--s:var(--wait)}.s-idle{--s:var(--idle)}.s-ask{--s:var(--ask)}
+.s-idle .av{opacity:.6}
+.nm{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}.mdl{flex:none}
+.mdl{font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;line-height:18px;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.mdl.f{color:var(--matcha);background:var(--wash);box-shadow:none}
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap;color:var(--s);background:color-mix(in srgb,var(--s) 12%,var(--bg))}
+.tk{grid-column:2/-1;font-size:13px;color:var(--sub);line-height:1.45}
+.s-idle .tk{opacity:.8}
+.more{grid-column:2/-1;display:none;margin-top:6px;background:var(--paper);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--sub)}
+.m[aria-expanded=true] .more{display:block}.more b{color:var(--ink);font-weight:700}
+/* 옆 칸 */
+.box{border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.cnt{font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;color:var(--ask);background:var(--askbg)}
+.ask{background:var(--askbg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px}.ask b{display:block;font-size:14px}.ask span{color:var(--sub)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.row:first-of-type{border-top:0}
+.row code{font:inherit;font-weight:700}.row span{color:var(--sub);text-align:right}.row .use{color:var(--wait);font-weight:700}
+.feed div{padding:7px 0;border-top:1px solid var(--line);font-size:13px;display:grid;grid-template-columns:44px 1fr;gap:6px}.feed div:first-child{border-top:0}
+.feed div.none{display:block}.feed time{color:var(--sub);font-variant-numeric:tabular-nums}.feed b{font-weight:700}
+.none{color:var(--sub);font-size:13px}
+.hint{color:var(--sub);font-size:12px;margin:8px 0 0}
+</style></head>
+<body>
+<main>
+  <a class="back" href="../">← jws-lab</a>
+  <div class="top"><img src="icons/icon-192.png" alt=""><div><h1>JWS-LAB <span class="hl">작업실</span></h1><p id="sub">실무 리더 Claude와 직원들</p></div></div>
+  <div class="demo" id="demo" hidden><b>예시 화면이에요.</b> 부서와 직원 명단은 실제이고, 일 내용과 숫자는 맥미니와 연결하면 실제 값으로 바뀌어요.</div>
+  <div class="kpi">
+    <div class="w"><strong id="k-work">—</strong><span>일하는 중</span></div>
+    <div><strong id="k-wait">—</strong><span>차례 기다림</span></div>
+    <div class="a"><strong id="k-ask">—</strong><span>대표 확인 대기</span></div>
+    <div><strong id="k-done">—</strong><span>오늘 끝낸 일</span></div>
+  </div>
+  <div class="cols">
+    <section>
+      <h2>조직도 <small>직원을 누르면 오늘 실적이 보여요</small></h2>
+      <div class="org" id="org"></div>
+    </section>
+    <aside>
+      <div class="box"><h2>대표 확인함 <span class="cnt" id="askn">0</span></h2><div id="asks"></div><p class="hint">승인·보류는 맥미니의 리더 대화에서 답해 주세요.</p></div>
+      <div class="box"><h2>자리표 <small>하나뿐인 자원</small></h2><div id="locks"></div></div>
+      <div class="box"><h2>오늘의 기록</h2><div class="feed" id="feed"></div></div>
+    </aside>
+  </div>
+</main>
+<script>
+// 부서 · 직원 명단 (~/Claude/CLAUDE.md '5. 부서'와 같게 유지)
+const DEPTS=[
+ {id:'lead',name:'리더실',note:'일을 나누고 승인',c:'--d-lead'},
+ {id:'make',name:'만들기부',note:'각자 워크트리에서',c:'--d-make'},
+ {id:'check',name:'확인부',note:'고치지 않고 판정',c:'--d-check'},
+ {id:'research',name:'조사부',note:'여럿 동시에',c:'--d-research'},
+ {id:'release',name:'출시·홍보부',note:'올인원 앱 전용',c:'--d-release'},
+ {id:'record',name:'기록부',note:'인수인계 · README',c:'--d-record'}];
+const ROSTER=[
+ {a:'leader',d:'lead',n:'실무 리더 Claude',i:'CL'},
+ {a:'builder',d:'make',n:'builder',i:'BU'},{a:'variant-maker',d:'make',n:'variant-maker',i:'VM'},
+ {a:'qa-runner',d:'check',n:'qa-runner',i:'QA'},{a:'reviewer',d:'check',n:'reviewer',i:'RV'},{a:'screen-checker',d:'check',n:'screen-checker',i:'SC'},
+ {a:'android-tester',d:'check',n:'android-tester',i:'AT'},{a:'ios-tester',d:'check',n:'ios-tester',i:'IT'},
+ {a:'researcher',d:'research',n:'researcher',i:'RS'},
+ {a:'store-writer',d:'release',n:'store-writer',i:'SW'},{a:'i18n-reviewer',d:'release',n:'i18n-reviewer',i:'IR'},{a:'release-auditor',d:'release',n:'release-auditor',i:'RA'},
+ {a:'recorder',d:'record',n:'recorder',i:'RC'}];
+const ST={work:'일하는 중',wait:'차례 기다림',idle:'쉬는 중',ask:'확인 필요'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=iso=>{if(!iso)return'';const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));return m<1?'방금 시작':m<60?m+'분째':Math.floor(m/60)+'시간 '+(m%60)+'분째'};
+const hm=iso=>{const d=new Date(iso);return isNaN(d)?esc(iso):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+// 예시 (저장소 칸 report-office 가 없을 때만)
+function sample(){const t=m=>new Date(Date.now()-m*60000).toISOString();return{demo:true,t:t(0),done:23,
+ staff:[
+  {a:'leader',m:'Fable',s:'work',k:'AGP 제출 화면 일을 직원들에게 나누는 중',since:t(6),d:9,last:'builder 3명에게 고칠 파일 범위를 나눠 줌'},
+  {a:'builder',n:'builder ①',m:'Opus',s:'work',k:'AGP 제출 — 학생 입력 화면',since:t(14),d:3,last:'입력 칸 6개 구현, 테스트 통과'},
+  {a:'builder',n:'builder ②',m:'Opus',s:'work',k:'AGP 제출 — 관리자 종합 화면',since:t(9),d:2,last:'표 정렬 기능 추가'},
+  {a:'builder',n:'builder ③',m:'Fable',s:'work',k:'입시오디션맵 — 지도가 느려지는 원인 찾기',since:t(21),d:1,last:'두 번 실패해 Fable로 올림'},
+  {a:'variant-maker',m:'Opus',s:'idle',d:3,last:'첫 화면 시안 3안 제출'},
+  {a:'qa-runner',m:'Opus',s:'work',k:'AGP 제출 — 테스트 돌리는 중',since:t(3),d:4,last:'테스트 41개 전부 통과'},
+  {a:'reviewer',m:'Fable',s:'wait',k:'builder ①이 끝나면 판정',d:2,last:'입시오디션맵 판정: 통과'},
+  {a:'screen-checker',m:'Opus',s:'work',k:'휴대폰 390px 화면 캡처 확인',since:t(5),d:2,last:'버튼 잘림 1곳 보고'},
+  {a:'android-tester',m:'Opus',s:'wait',k:'에뮬레이터 자리를 기다리는 중',d:1,last:'설치 성공, 크래시 없음'},
+  {a:'ios-tester',m:'Opus',s:'work',k:'올인원 앱 — 시뮬레이터 실행',since:t(4),d:1,last:'빌드 성공'},
+  {a:'researcher',n:'researcher ①',m:'Opus',s:'work',k:'안드로이드 지원 버전 기준 조사',since:t(11),d:2,last:'출처 4건 확보'},
+  {a:'researcher',n:'researcher ②',m:'Opus',s:'idle',d:1,last:'스토어 정책 조사 보고'},
+  {a:'store-writer',m:'Opus',s:'ask',k:'스토어 소개 문구 — 제출 전 확인 필요',d:1,last:'문구 완성'},
+  {a:'recorder',m:'Opus',s:'work',k:'인수인계 기록 적는 중',since:t(2),d:2,last:'README 갱신'}],
+ asks:[{w:'store-writer',q:'스토어 소개 문구를 제출해도 될까요?',why:'밖으로 나가는 일'},{w:'실무 리더 Claude',q:'AGP 제출 페이지를 실제 주소에 올릴까요?',why:'미리보기 주소에는 이미 올라가 있음'}],
+ locks:[{n:'ios-sim',by:'ios-tester',since:t(4)},{n:'android-emu'},{n:'deploy-agp'},{n:'jlpt-data'}],
+ feed:[{t:t(3),w:'qa-runner',x:'테스트 41개 전부 통과'},{t:t(8),w:'screen-checker',x:'390px에서 버튼 잘림 1곳 보고'},{t:t(21),w:'리더',x:'builder ③을 Fable로 올림 (두 번 실패)'},{t:t(29),w:'variant-maker',x:'첫 화면 시안 3안 제출'},{t:t(36),w:'reviewer',x:'입시오디션맵 판정: 통과'},{t:t(49),w:'researcher ②',x:'스토어 정책 조사 보고 (출처 6건)'}]}}
+
+let open=null;
+function member(r,e,c){const s=(e&&e.s in ST)?e.s:'idle',name=(e&&e.n)||r.n,key=name;
+ const task=s==='idle'?'쉬는 중':esc(e.k||'')+(s==='work'&&e.since?' · '+ago(e.since):'');
+ return `<button type="button" class="m s-${s}" style="--c:var(${c})" data-k="${esc(key)}" aria-expanded="${open===key}">
+  <span class="av">${r.i}</span><span class="nm">${esc(name)}${e&&e.m?`<span class="mdl ${e.m==='Fable'?'f':''}">${esc(e.m)}</span>`:''}</span><span class="pill">${ST[s]}</span>
+  <span class="tk">${task}</span>
+  <span class="more">오늘 끝낸 일 <b>${e&&e.d!=null?esc(e.d):0}건</b>${e&&e.last?`<br>최근 보고: <b>${esc(e.last)}</b>`:''}</span></button>`}
+function dept(d,staff){const rs=ROSTER.filter(r=>r.d===d.id);let on=0;
+ const rows=rs.map(r=>{const es=staff.filter(e=>e.a===r.a);on+=es.filter(e=>e.s==='work').length;return(es.length?es:[null]).map(e=>member(r,e,d.c)).join('')}).join('');
+ return `<div class="dept" style="--c:var(${d.c})"><div class="dh"><i></i><b>${d.name}</b><em>${on?on+'명 일하는 중':''}</em><span>${d.note}</span></div>${rows}</div>`}
+function draw(D){const staff=D.staff||[],n=s=>staff.filter(e=>e.s===s).length,asks=D.asks||[];
+ $('demo').hidden=!D.demo;
+ $('sub').textContent='실무 리더 Claude와 직원 '+(ROSTER.length-1)+'명'+(D.t&&!D.demo?' · '+hm(D.t)+' 기준':'');
+ $('k-work').textContent=n('work');$('k-wait').textContent=n('wait');$('k-ask').textContent=asks.length;$('k-done').textContent=D.done==null?'—':D.done;
+ $('org').innerHTML=`<div class="leadwrap">${dept(DEPTS[0],staff)}</div><div class="stem"></div><div class="rail"></div><div class="depts">${DEPTS.slice(1).map(d=>dept(d,staff)).join('')}</div>`;
+ $('askn').textContent=asks.length;
+ $('asks').innerHTML=asks.length?asks.map(a=>`<div class="ask"><b>${esc(a.q)}</b><span>${esc(a.w)}${a.why?' · '+esc(a.why):''}</span></div>`).join(''):'<div class="none">기다리는 확인이 없어요.</div>';
+ const L=D.locks||[];$('locks').innerHTML=L.length?L.map(l=>`<div class="row"><code>${esc(l.n)}</code><span class="${l.by?'use':''}">${l.by?esc(l.by)+' 사용 중'+(l.since?' · '+ago(l.since).replace('째',''):''):'비어 있음'}</span></div>`).join(''):'<div class="none">쓰는 중인 자리가 없어요.</div>';
+ const F=D.feed||[];$('feed').innerHTML=F.length?F.map(f=>`<div><time>${hm(f.t)}</time><span><b>${esc(f.w)}</b> ${esc(f.x)}</span></div>`).join(''):'<div class="none">아직 기록이 없어요.</div>';}
+let cur=null;
+$('org').addEventListener('click',e=>{const b=e.target.closest('.m');if(!b)return;open=open===b.dataset.k?null:b.dataset.k;draw(cur)});
+function load(){return fetch('/api/sync/report-office',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{"op":"get"}'})
+ .then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j.exists||!j.data)throw 0;cur=j.data;cur.demo=false;draw(cur)})
+ .catch(()=>{if(!cur||cur.demo){cur=cur||sample();draw(cur)}})}
+load();setInterval(load,30000);setInterval(()=>cur&&draw(cur),60000);
+</script>
+</body></html>
