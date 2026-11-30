@@ -179,7 +179,7 @@ function drawBg(){g=bx;g.setTransform(k*dpr,0,0,k*dpr,0,0);g.clearRect(0,0,LW,LH
   for(let x=(j*1.7)%3;x<W;x+=3){const c=P(x,y),d=P(x,y+.5);g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.stroke()}g.globalAlpha=1}g.restore();
  g.save();octPath();g.clip();rect(19.4,4.6,4.4,4.6,'#cfc9be');const rug=(x,y,w,d,c1,c2)=>{rect(x,y,w,d,c1);rect(x+.15,y+.15,w-.3,d-.3,c2)};
  rug(.9,.9,4.5,4.5,'#b9a58a','#c6b49a');rug(6.5,6.5,3,3,'#cdbfa6','#d8ccb6');rug(20,5.1,3.3,3.6,'#d9d0bf','#e3dbcb');rug(5.1,19.9,3.6,3.3,'#d2c6ae','#dcd2bd');rug(19.4,19.4,4.7,4.7,'#bdb9b0','#e0ddd5');g.globalAlpha=.25;for(let q=20.3;q<24;q+=.9){rect(q,19.5,.04,4.5,'#8d897f');rect(19.5,q,4.5,.04,'#8d897f')}g.globalAlpha=1;
- TEAM.forEach(([tm,x,y,w,d])=>{const c=DC[tm];rug(x,y,w,d,mix(c,'#e6dcc8',.6),mix(c,'#efe7d6',.8));const p=P(x+.22,y+d-.3);g.save();g.translate(p[0],p[1]);g.transform(1,.5,-1,.5,0,0);g.font='800 10.5px "Noto Sans KR",sans-serif';g.fillStyle=dk(c,.12);g.textBaseline='middle';g.fillText(DN[tm],0,0);g.restore()});g.restore();
+ TEAM.forEach(([tm,x,y,w,d])=>{const c=DC[tm];rug(x,y,w,d,mix(c,'#e6dcc8',.6),mix(c,'#efe7d6',.8));});g.restore();
  // 뒷벽 세 면: 왼쪽 뒤(x=0) · 대표 뒤 정면 벽(깎은 모서리) · 오른쪽 뒤(y=0)
  poly([P(0,C),P(0,H-C),P(0,H-C,WH),P(0,C,WH)],'#e7e2d7');poly([P(C,0),P(W-C,0),P(W-C,0,WH),P(C,0,WH)],WALL);poly([P(0,C),P(C,0),P(C,0,WH),P(0,C,WH)],'#eee9df');
  poly([P(0,C,0),P(0,H-C,0),P(0,H-C,7),P(0,C,7)],'#cfc8ba');poly([P(C,0,0),P(W-C,0,0),P(W-C,0,7),P(C,0,7)],'#dcd6ca');poly([P(0,C,0),P(C,0,0),P(C,0,7),P(0,C,7)],'#d6d0c3');
@@ -196,6 +196,8 @@ function drawBg(){g=bx;g.setTransform(k*dpr,0,0,k*dpr,0,0);g.clearRect(0,0,LW,LH
 /* ---------- 자리 ---------- */
 // 책상 토막 [가로, 세로, 방향]. 두 줄이 V자: 오른쪽 줄(y 방향)과 왼쪽 줄(x 방향)이 앞쪽 가운데에서 만남. 팀 사이는 한 칸 띄움
 const SEG=[[16,3.4,'y'],[16,5.5,'y'],[16,7.6,'y'],[16,10.9,'y'],[1.9,16,'x'],[4,16,'x'],[7.3,16,'x'],[9.4,16,'x'],[12.7,16,'x']];
+// 부서 팻말: 각 부서 책상 줄의 잘 보이는 쪽 끝을 가림판으로 막고 거기에 부서 이름을 적음 [부서, 책상 줄 방향, 끝 위치]
+const PANEL=[['make','x',6.1],['release','x',11.5],['record','x',14.8],['check','y',9.7],['research','y',13]];
 const TEAM=[['check',15.1,3.1,3.4,6.9],['research',15.1,10.6,3.4,2.7],['make',1.6,15.1,4.8,3.4],['release',7,15.1,4.8,3.4],['record',12.4,15.1,2.7,3.4]];
 const mkSeat=([sg,sd,tm])=>{const[a,b,o]=SEG[sg],u=sd===1?-.55:2.15;return Object.assign(o==='y'?{x:a+u,y:b+1.05,f:sd}:{x:a+1.05,y:b+u,f:sd*2},{sg,tm})};
 const seats=[[4,1],[4,-1],[3,1],[8,1],[6,1],[6,-1],[0,1],[0,-1],[1,1],[1,-1],[2,1],[7,1]].map(mkSeat);          // ROSTER 순서
@@ -212,7 +214,7 @@ function build(){const ob=player;chars=[];allSeats.concat(meet).forEach(s=>s.who
  const le=D.staff.find(e=>e.a==='leader')||{};mk('실무 리더 Claude','리더 Claude','lead',leadSeat,le,le.s in ST?le.s:'idle');
  player=Object.assign(mk('대표님','대표님','boss',bossSeat,{k:'확인할 서류 '+D.asks.length+'건'},D.asks.length?'ask':'boss'),{boss:1,st:0,hp:false,hair:'#15141a',skin:'#f8d6b4'});if(ob&&ob.up)Object.assign(player,{x:ob.x,y:ob.y,up:1,path:ob.path,goal:ob.goal&&chars.find(c=>c.name===ob.goal.name)})}
 // 부딪히는 것 (책상 · 탁자 · 소파 · 장비 · 유리벽)
-const OBS=[...SEG.map(([a,b,o])=>o==='y'?[a-.1,b-.1,1.8,2.3]:[a-.1,b-.1,2.3,1.8]),[5.3,20.7,3.6,1.6],[22.5,5,1.3,3.6],[20.6,6,1.2,1.2],[.3,5.5,1,2.1],[2.9,3.3,1.7,.9],[7.5,7.8,1.5,.8],[5.5,.3,.2,4.3],[.3,5.5,4.3,.2],[4.5,19.3,2.5,.2],[8,19.3,1.3,.2],[9.2,19.4,.2,4.4],[4.5,19.4,.2,4.4],[17.1,22.2,2.4,1.8],[22.2,17.1,1.8,2.4]];
+const OBS=[...SEG.map(([a,b,o])=>o==='y'?[a-.1,b-.1,1.8,2.3]:[a-.1,b-.1,2.3,1.8]),[5.3,20.7,3.6,1.6],[22.5,5,1.3,3.6],[20.6,6,1.2,1.2],[.3,5.5,1,2.1],[2.9,3.3,1.7,.9],[7.5,7.8,1.5,.8],[5.5,.3,.2,4.3],[.3,5.5,4.3,.2],[4.5,19.3,2.5,.2],[8,19.3,1.3,.2],[9.2,19.4,.2,4.4],[4.5,19.4,.2,4.4],...PANEL.map(([,o,e])=>o==='x'?[e,15.7,.25,2.2]:[15.7,e,2.2,.25]),[17.1,22.2,2.4,1.8],[22.2,17.1,1.8,2.4]];
 const free=(x,y)=>x>.5&&y>.5&&x<W-.4&&y<H-.4&&x+y>C+.7&&x-y<W-C-.6&&y-x<H-C-.6&&x+y<W+H-C-.6&&!OBS.some(([a,b,w,d])=>x>a-.25&&x<a+w+.25&&y>b-.25&&y<b+d+.25);
 function arrive(){const p=player;p.path=null;if(p.goal){const c=p.goal;p.goal=null;talk(c)}}
 // 가구를 피해 가는 길 (반 칸 격자에서 가장 짧은 길)
@@ -269,7 +271,7 @@ function bubble(X,Y,lines,sub,bgc,fg,fs,al,dn){g.globalAlpha=al==null?1:al;g.fon
  g.fillStyle=bgc;g.strokeStyle=OL;g.lineWidth=1.5;rr(X-w/2,top,w,h,7);g.fill();g.stroke();g.beginPath();g.moveTo(X-5,Y+d*6.8);g.lineTo(X,Y+d*.5);g.lineTo(X+5,Y+d*6.8);g.fill();g.stroke();g.fillRect(X-4.2,dn?Y+6:Y-8.6,8.4,2.6);
  g.textAlign='center';g.textBaseline='middle';g.fillStyle=fg;lines.forEach((l,i)=>g.fillText(l,X,top+fs*.28+lh*(i+.5)));if(sub){g.fillStyle=bgc==='#ffffff'?'#2f6fbe':fg;g.font='700 '+fs*.88+'px "Noto Sans KR",sans-serif';g.fillText(sub,X,top+fs*.28+lh*(lines.length+.5))}g.globalAlpha=1}
 /* ---------- 한 장면 ---------- */
-function frame(t){move(Math.min(.1,t-(frame.t||t)));frame.t=t;g=ctx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(bg,0,0);g.setTransform(k*dpr,0,0,k*dpr,0,0);
+function frame(t){move(Math.min(.1,t-(frame.t||t)));frame.t=t;if(talkAt&&player){const el=$('card'),c=chars.find(c=>c.name===talkAt.n);if(!el.classList.contains('on')||!c)talkAt=null;else if(Math.hypot(player.x-c.x,player.y-c.y)>Math.max(4.5,talkAt.d0+2.5)){el.classList.remove('on');sel=null;side();talkAt=null}}g=ctx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(bg,0,0);g.setTransform(k*dpr,0,0,k*dpr,0,0);
  const L=[],A=(x,y,f)=>L.push([x+y,f]);
  // 그림자
  [...SEG.map(([a,b,o])=>o==='y'?[a,b,1.6,2.1]:[a,b,2.1,1.6]),[5.4,20.8,3.4,1.4],[22.6,5.1,1.2,3.4],[.4,5.6,.8,1.9]].forEach(a=>shadow(...a));
@@ -300,6 +302,8 @@ function frame(t){move(Math.min(.1,t-(frame.t||t)));frame.t=t;g=ctx;g.setTransfo
  // 장비 (자리표)
  D.locks.slice(0,3).forEach((l,i)=>{const y=5.6+i*.62;l.px=1;A(.8,y+.3,()=>{box(.4,y,0,.75,.56,46,'#2f323c');for(let r=0;r<5;r++){const q=P(1.15,y+.44,40-r*7.5);g.fillStyle=l.by?(Math.sin(t*6+r+i)>0?'#ffb84c':'#6b4d1c'):(Math.sin(t*1.5+r*2+i)>-.6?'#58d08a':'#285c3d');g.fillRect(q[0],q[1],3.6,2.2);g.fillStyle='#181a20';g.fillRect(q[0]+6,q[1]+3.4,8,1.8)}})});
  [[6.4,.9,1],[.9,4.9,0],[13.6,3.2,0],[3.2,13.6,0],[18.7,13.8,1],[13.8,18.7,1],[18.9,3.9,0],[3.9,18.9,0],[23.2,11.4,1],[11.4,23.2,1],[23.2,16,0],[16,23.2,0],[18.2,18.2,0],[11.2,11.2,0]].forEach(([x,y,b])=>A(x,y,()=>plant(x,y,b,t)));
+ PANEL.forEach(([tm,o,e])=>A(o==='x'?e+.1:16.8,o==='x'?16.8:e+.1,()=>{const c=DC[tm],hh=44;if(o==='x')box(e+.03,15.7,0,.16,2.2,hh,c);else box(15.7,e+.03,0,2.2,.16,hh,c);
+  const p=o==='x'?P(e+.2,16.8,hh-10):P(16.8,e+.2,hh-10);g.save();g.translate(p[0],p[1]);g.transform(1,o==='x'?-.5:.5,0,1,0,0);g.font='800 12.5px "Noto Sans KR",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(0,0,0,.25)';g.fillText(DN[tm],.8,1.6);g.fillStyle='#fff';g.fillText(DN[tm],0,.6);g.restore()}));
  // 엘리베이터 홀 (정면 모서리): 문이 서로 마주 보는 두 대
  const elev=(x,y,w,d,sd,ph)=>{box(x,y,0,w,d,46,'#aab1bd');const q=sd==='x'?(u,z)=>P(x+w,y+u,z):(u,z)=>P(x+u,y+d,z),Ln=sd==='x'?d:w,a=.32,b=Ln-.32,m=Ln/2,op=Math.max(0,Math.sin(t*.35+ph)-.86)/.14*.3;
   poly([q(a-.09,0),q(b+.09,0),q(b+.09,37),q(a-.09,37)],'#566070');poly([q(a,0),q(b,0),q(b,35),q(a,35)],'#2a2f3a');poly([q(a+.05,0),q(b-.05,0),q(b-.05,30),q(a+.05,30)],'#f3e6c4');
@@ -314,13 +318,17 @@ function frame(t){move(Math.min(.1,t-(frame.t||t)));frame.t=t;g=ctx;g.setTransfo
  if(PAL&&PAL.n>.05){g.fillStyle='rgba(14,22,58,'+(PAL.n*.2).toFixed(3)+')';octPath();g.fill()}     // 밤에는 안쪽도 살짝 어둡게
  // 이름표 · 말풍선
  const fs=Math.max(10.5,10.5/Math.max(k,.6)),works=chars.filter(c=>c.s==='work'&&on(c)&&c.name!==sel),rot=Math.floor(t/3.4),few=filt&&works.length<=5;
+ const placed=[];
  chars.slice().sort((a,b)=>a.seat.x+a.seat.y-b.seat.x-b.seat.y).forEach(c=>{if(!on(c)){g.globalAlpha=.3;pill(c.sx,c.top-3,c.tag,'rgba(32,35,52,.9)','#fff',fs*.92);g.globalAlpha=1;return}
   let Y=c.top-3;if(c.e.m==='Fable'){g.font='700 '+fs*.92+'px "Noto Sans KR",sans-serif';const w=g.measureText(c.tag).width/2+fs*.85;pill(c.sx+w+2,Y,'F','#c2d892','#2f4212',fs*.76)}
   Y-=pill(c.sx,Y,c.tag,c.boss?'#4d6a1f':'rgba(32,35,52,.9)','#fff',fs*.92)+2;if(c.boss&&c.up)return;
   if(c.hello>t)return bubble(c.sx,Y,['네, 대표님!'],null,'#ffffff','#1f2130',fs);
   // 말풍선 자리: 아래쪽 자리와 등을 보이는 자리는 아래로, 옆자리끼리는 높이를 엇갈리게 (서로 가리지 않게)
   const lo=!c.boss&&!c.up&&(c.x+c.y>23||c.seat.f<0),sg=c.seat.sg,stg=sg!=null&&sg%2?fs*3.3:0,B0=lo?P(c.x,c.y)[1]+13:Y,BY=lo?B0+stg:B0-stg;
-  const bb=(...a)=>{if(stg){g.strokeStyle=OL;g.lineWidth=1.3;g.globalAlpha=a[7]==null?1:a[7];g.beginPath();g.moveTo(c.sx,B0);g.lineTo(c.sx,BY);g.stroke();g.globalAlpha=1}return bubble(...a)};
+  // 다른 말풍선과 겹치면 겹치지 않을 때까지 줄을 더 길게 뺌
+  const bb=(...a)=>{const dn=a[8],d=dn?1:-1;g.font='500 '+fs+'px "Noto Sans KR",sans-serif';let w=0;a[2].forEach(l=>w=Math.max(w,g.measureText(l).width));w+=fs*1.3+6;const h=fs*1.28*(a[2].length+(a[3]?1:0))+fs*.55+6;let yy=a[1],r;
+   for(let q=0;q<9;q++){r=[a[0]-w/2,dn?yy+3:yy-9-h,w,h+6];if(!placed.some(p=>r[0]<p[0]+p[2]&&p[0]<r[0]+r[2]&&r[1]<p[1]+p[3]&&p[1]<r[1]+r[3]))break;yy+=d*fs*1.5}
+   placed.push(r);a[1]=yy;if(yy!==B0){g.strokeStyle=OL;g.lineWidth=1.3;g.globalAlpha=a[7]==null?1:a[7];g.beginPath();g.moveTo(c.sx,B0);g.lineTo(c.sx,yy);g.stroke();g.globalAlpha=1}return bubble(...a)};
   if(filt==='done'&&!c.boss)return bb(c.sx,BY,wrap(c.e.last||'끝낸 일 있음',9),'오늘 '+(c.e.d||0)+'건','#eaf3d6','#2f4212',fs,1,lo);
   if(c.s==='ask')return bb(c.sx,BY-(lo?-1:1)*Math.abs(Math.sin(t*4))*3,wrap(c.e.k||'확인 필요',9),null,'#d63a31','#ffffff',fs,1,lo&&!c.boss);
   if(c.boss)return;
@@ -335,7 +343,8 @@ function fit(){const w=cv.clientWidth;k=w/LW;dpr=Math.min(2,window.devicePixelRa
 let last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function loop(ts){requestAnimationFrame(loop);if(document.hidden||ts-last<(calm?1000:33))return;last=ts;frame(ts/1000)}
 /* ---------- 누르기 · 목록 · 숫자 칸 ---------- */
-function talk(c){const e=c.e,el=$('card'),as=D.asks.filter(a=>a.w===c.name),u=e.url||(as[0]&&as[0].url);c.hello=performance.now()/1000+1.6;
+let talkAt=null;   // 말 건 직원과 그때의 거리 — 그보다 꽤 멀어지면 보고 카드를 닫음
+function talk(c){if(player&&c!==player)talkAt={n:c.name,d0:Math.hypot(player.x-c.x,player.y-c.y)};const e=c.e,el=$('card'),as=D.asks.filter(a=>a.w===c.name),u=e.url||(as[0]&&as[0].url);c.hello=performance.now()/1000+1.6;
  const ps=e.ps&&e.ps.length?e.ps:e.p?[e.p]:[],dn=e.done&&e.done.length?e.done:D.feed.filter(f=>f.w===c.name||f.w===e.a).map(f=>({t:f.t,x:f.x})),nx=e.next||[],li=a=>a.map(x=>`<li>${x}</li>`).join('');
  el.innerHTML=`<h3>${esc(c.name)}<span>${DN[c.dept]}</span><span>${ST[c.s]}${e.m?' · '+esc(e.m):''}</span><button type="button" data-x aria-label="닫기">✕</button></h3><dl>
  <dt>맡은 프로젝트</dt><dd>${ps.length?ps.map(p=>`<i>${esc(p)}</i>`).join(''):'<em>오늘 맡은 프로젝트가 아직 없어요</em>'}</dd>
